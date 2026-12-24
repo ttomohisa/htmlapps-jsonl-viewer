@@ -56,12 +56,15 @@ test('release requires a trusted main commit and isolates write permissions',()=
 });
 test('preview cleanup uses trusted main and supports explicit closed PR cleanup',()=>{
   const yaml=fs.readFileSync(path.join(root,'.github/workflows/preview-cleanup.yml'),'utf8');
-  assert.match(yaml,/pull_request:\s*\n\s*branches:/);
-  assert.match(yaml,/types:\s*\n\s*- closed/);
+  const signal=fs.readFileSync(path.join(root,'.github/workflows/preview-closed.yml'),'utf8');
+  assert.match(signal,/pull_request:\s*branches:/);
+  assert.match(signal,/types:\s*\[closed\]/);
+  assert.doesNotMatch(signal,/secrets\.|checkout@/);
+  assert.match(yaml,/workflow_run:/);
   assert.match(yaml,/workflow_dispatch:/);
   assert.match(yaml,/pr_number:/);
   assert.doesNotMatch(yaml,/pull_request_target:/);
-  assert.match(yaml,/ref: \$\{\{ github\.event\.repository\.default_branch \}\}/);
+  assert.match(yaml,/ref: \$\{\{ github\.workflow_sha \}\}/);
   assert.match(yaml,/persist-credentials:\s*false/);
-  assert.match(yaml,/github\.event\.pull_request\.head\.repo\.full_name == github\.repository/);
+  assert.match(signal,/github\.event\.pull_request\.head\.repo\.full_name == github\.repository/);
 });
