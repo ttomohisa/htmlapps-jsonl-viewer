@@ -14,7 +14,15 @@ for(const artifact of ['src/index.template.html','jsonl-viewer.html']){
     assert.match(html,/dropTitle:'Drop files here'/);
     assert.match(html,/dropBody:'Or choose a file with the button below\.'/);
     assert.doesNotMatch(html,/helpCancel|helpSuccessor/);
-    assert.match(html,/<p class="help-version" id="helpVersion"><\/p>/);
+    const config = require('../app.config.json');
+    {
+    const expected = /(?:^|[\\/])src[\\/]/.test(artifact) ? '<!--BK:VERSION-->' : config.version;
+    assert.doesNotMatch(html, /<[^>]*\b(?:class="version(?:-badge)?"|id="versionBadge")/);
+    const footer = html.match(/<footer\b[^>]*data-bk-footer[\s\S]*?<\/footer>/)[0];
+    const about = html.match(/<details [^>]*data-bk-about[^>]*>[\s\S]*?<dd[^>]*>([^<]*(?:<!--BK:VERSION-->)?[^<]*)<\/dd>/);
+    assert.ok(footer.includes('v' + expected));
+    assert.equal(about[1].replace(/^v/, ''), expected);
+  }
   });
   test(artifact+': header typography and local badge responsive',()=>{
     assert.match(html,/\.brand-name \{[^}]*font-size:\s*16px;/);

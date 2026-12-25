@@ -35,7 +35,7 @@ function harness(path, opts = {}) {
   let code = [...source.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes('function addFiles'));
   const config = fs.readFileSync(require('node:path').join(__dirname, '..', 'app.config.json'), 'utf8');
   code = code.replace('__APP_CONFIG_JSON__', config).replace('__BUILD_MANIFEST_JSON__', '{}').replace('__EMBEDDED_ASSET_BUNDLE_JSON__', '{"dependencies":{}}');
-  code = code.replace('      $(\'#versionBadge\').textContent=', '      globalThis.api={state,addFiles,removeFile,activateFile,readPage,analyzeFile,prepareFields,sortRows,cycleSort,buildCurrentCsv,buildCurrentJsonl,visibleFields,renderActive,renderData,normalizedFilenameBase,downloadCsv,copyJsonl,copyCsv,workerSource};\n      $(\'#versionBadge\').textContent=');
+  code = code.replace('      setLoadedUi(false);applyLanguage();', '      globalThis.api={state,addFiles,removeFile,activateFile,readPage,analyzeFile,prepareFields,sortRows,cycleSort,buildCurrentCsv,buildCurrentJsonl,visibleFields,renderActive,renderData,normalizedFilenameBase,downloadCsv,copyJsonl,copyCsv,workerSource};\n      setLoadedUi(false);applyLanguage();');
   const nodes = new Map(), workers = [], blobs = new Map(), downloads = [], copies = [], fallbackCopies = [];
   const node = id => { if (!nodes.has(id)) nodes.set(id, new Element()); return nodes.get(id); };
   class WorkerAdapter {
