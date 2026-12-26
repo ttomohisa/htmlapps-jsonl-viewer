@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.4 - 2026-12-26
+
+- Opening a JSON Lines file now uses the visible picker for keyboard input. Tab skips invisible controls. Enter or Space opens the picker once.
+
 ## v1.0.3 - pending release
 
 - Recover post-merge release creation by triggering on trusted `main` pushes with a main-only manual retry, and enable manual cleanup of a closed PR preview. Preserve the separated read-only packaging and write-enabled publishing jobs.
