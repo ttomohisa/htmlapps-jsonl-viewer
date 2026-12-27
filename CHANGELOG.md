@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.5 - 2026-12-27
+
+- Use Tab to reach the file name and its close button separately. Focus stays in the file list when you switch files or close one of several files.
+
 ## v1.0.4 - 2026-12-26
 
 - Opening a JSON Lines file now uses the visible picker for keyboard input. Tab skips invisible controls. Enter or Space opens the picker once.

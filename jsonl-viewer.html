@@ -175,7 +175,8 @@
       flex: 0 0 auto;
     }
     .file-tab.active { border-color: color-mix(in srgb,var(--accent) 52%,var(--line)); background: var(--accent-soft); }
-    .file-tab-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 700; }
+    .file-tab-name { border: 0; padding: 0; background: transparent; color: inherit; font: inherit; min-width: 0; cursor: pointer; text-align: start; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 700; }
+    .file-tab-name:focus-visible, .file-tab-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .file-tab-close { display: grid; place-items: center; width: 26px; height: 26px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); cursor: pointer; }
     .file-tab-close:hover { background: color-mix(in srgb,var(--surface-hover) 84%,transparent); color: var(--text); }
     .file-tab-close svg { width: 15px; height: 15px; }
@@ -752,7 +753,7 @@
 
     <footer data-bk-footer>
     <div class="footer-inner">
-      <div class="footer-meta"><span>v1.0.4</span><span aria-hidden="true">·</span><span><span data-bk-ja>アプリ本体</span><span data-bk-en>App license</span> MIT License</span></div>
+      <div class="footer-meta"><span>v1.0.5</span><span aria-hidden="true">·</span><span><span data-bk-ja>アプリ本体</span><span data-bk-en>App license</span> MIT License</span></div>
       <a class="footer-link" href="https://github.com/ttomohisa/htmlapps-jsonl-viewer" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a>
     </div>
   </footer>
@@ -771,7 +772,7 @@
     <div class="dialog-body">
       <!-- APP:HELP:BEGIN -->
       <h3 data-i18n="helpBasicsTitle">基本操作</h3>
-      <ol><li data-i18n="helpStep1">JSONL / NDJSONファイルを選択またはドロップします。</li><li data-i18n="helpStep2">解析が終わると、正常行・確認が必要な行・フィールド構成を確認できます。</li><li data-i18n="helpStep3">Table / Recordを切り替え、ページ単位で内容を確認します。問題行をクリックすると該当ページへ移動します。</li><li data-i18n="helpStep4">現在ページをJSONLとしてコピー、またはCSVとしてコピー・保存できます。</li></ol>
+      <ol><li data-i18n="helpStep1">JSONL / NDJSONファイルを選択またはドロップします。PCではファイル名と閉じるボタンにTabキーで順に移動できます。</li><li data-i18n="helpStep2">解析が終わると、正常行・確認が必要な行・フィールド構成を確認できます。</li><li data-i18n="helpStep3">Table / Recordを切り替え、ページ単位で内容を確認します。問題行をクリックすると該当ページへ移動します。</li><li data-i18n="helpStep4">現在ページをJSONLとしてコピー、またはCSVとしてコピー・保存できます。</li></ol>
       <h3 data-i18n="helpPrivacyTitle">プライバシー</h3><p data-i18n="helpPrivacyBody">読み込んだファイルはブラウザー内だけで解析します。このアプリから外部サーバーへ送信しません。</p>
       <h3 data-i18n="helpNotesTitle">注意事項</h3>
       <ul><li data-i18n="helpNoteUtf8">JSON LinesはUTF-8を前提として解析します。</li><li data-i18n="helpNoteReadOnly">閲覧専用です。元のファイルを書き換えません。</li><li data-i18n="helpNoteIssues">問題のある行があっても、正常な行は引き続き確認できます。</li><li data-i18n="helpNoteFields">フィールド集計はトップレベルのオブジェクトを対象にします。配列やプリミティブは __value として扱います。</li><li data-i18n="helpNoteCsv">CSV出力はファイル全体ではなく、現在表示しているページが対象です。</li><li data-i18n="helpNoteCopyJsonl">JSONLコピーは現在ページの正常な行だけを対象にします。</li><li data-i18n="helpRecordCopy">Recordで正常な行を開き「JSONをコピー」を選ぶと、その行の元のJSONテキストを改行を追加せずにコピーします。空白・数値表記・重複キーを保ち、先頭BOMと行末の改行は含めません。文字列はRecordでは引用符付き、セル詳細では値そのものを表示します。元のテキストを保てないブラウザーのコピー処理は失敗として扱います。</li><li data-i18n="helpNoteGzip">gzip圧縮された .jsonl.gz / .ndjson.gz は現在のバージョンでは直接読み込みません。</li></ul>
@@ -784,9 +785,9 @@
           <svg class="about-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
         <dl class="about-list">
-          <div class="about-row"><dt><span data-bk-ja>バージョン</span><span data-bk-en>Version</span></dt><dd>1.0.4</dd></div>
+          <div class="about-row"><dt><span data-bk-ja>バージョン</span><span data-bk-en>Version</span></dt><dd>1.0.5</dd></div>
           <div class="about-row"><dt><span data-bk-ja>本体ライセンス</span><span data-bk-en>App license</span></dt><dd>MIT License</dd></div>
-          <div class="about-row"><dt><span data-bk-ja>生成日時</span><span data-bk-en>Built</span></dt><dd>2026-12-26 01:54 UTC</dd></div>
+          <div class="about-row"><dt><span data-bk-ja>生成日時</span><span data-bk-en>Built</span></dt><dd>2026-12-27 14:15 UTC</dd></div>
         </dl>
         <details class="license-details" data-bk-license>
           <summary><span data-bk-ja>ライセンス全文</span><span data-bk-en>Full license text</span></summary>
@@ -812,7 +813,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre>
         </details>
-        <div data-bk-info data-name="JSONL Viewer" data-version="1.0.4" data-built="2026-12-26 01:54 UTC" data-revision="" data-variant="">
+        <div data-bk-info data-name="JSONL Viewer" data-version="1.0.5" data-built="2026-12-27 14:15 UTC" data-revision="" data-variant="">
           <p class="bk-credit">Copyright (c) 2026 ttomohisa</p>
           <div class="bk-source"><span data-bk-ja>ソースコード</span><span data-bk-en>Source code</span><a data-bk-source href="https://github.com/ttomohisa/htmlapps-jsonl-viewer" rel="noopener noreferrer" target="_blank">https://github.com/ttomohisa/htmlapps-jsonl-viewer</a></div>
           <div class="bk-actions">
@@ -852,8 +853,8 @@ SOFTWARE.</pre>
     (() => {
       'use strict';
 
-      const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"JSONL Viewer","nameJa":"JSONL Viewer","slug":"jsonl-viewer","version":"1.0.4","description":"Open JSONL and NDJSON files locally, inspect records, find invalid lines, and review field types.","descriptionJa":"JSONL / NDJSONファイルをブラウザー内で開き、レコード・不正行・フィールド構成・型の混在を確認します。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-jsonl-viewer"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":10,"selfExtractWarningMb":6}}};
-      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.2","generatedAtUtc":"2026-12-26T01:54:00.1209093Z","app":{"name":"JSONL Viewer","slug":"jsonl-viewer","version":"1.0.4"},"dependencies":[]};
+      const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"JSONL Viewer","nameJa":"JSONL Viewer","slug":"jsonl-viewer","version":"1.0.5","description":"Open JSONL and NDJSON files locally, inspect records, find invalid lines, and review field types.","descriptionJa":"JSONL / NDJSONファイルをブラウザー内で開き、レコード・不正行・フィールド構成・型の混在を確認します。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-jsonl-viewer"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":10,"selfExtractWarningMb":6}}};
+      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.2","generatedAtUtc":"2026-12-27T14:15:46.2010461Z","app":{"name":"JSONL Viewer","slug":"jsonl-viewer","version":"1.0.5"},"dependencies":[]};
       const assetBundle = {"schemaVersion":2,"dependencies":{}};
       const blobUrls = new Set();
       const assetByteCache = new Map();
@@ -882,7 +883,7 @@ SOFTWARE.</pre>
           analyzing:'ファイルを解析中…', issuesTitle:'確認が必要な行', fieldsCount:'{count}フィールド', noFields:'トップレベルのフィールドは見つかりませんでした。', fieldName:'フィールド', occurrence:'出現率', types:'型', values:'出現数', typeMixed:'型が混在', fieldLimit:'フィールドが多いため、先頭{count}件まで集計しています。',
           tableView:'Table', recordView:'Record', columns:'列', fieldSearchPlaceholder:'フィールド名で検索', fieldSearchEmpty:'一致するフィールドはありません。', fieldSearchCount:'{shown} / {total} フィールド', mobileExportTitle:'コピー・保存', rowsPerPage:'1ページの行数', loadingRecords:'行を読み込み中…', previous:'前へ', next:'次へ', previousPage:'前のページ', nextPage:'次のページ', pageNumber:'ページ番号',
           outputFilename:'CSVファイル名', copyJsonl:'JSONLをコピー', copyRecordJson:'JSONをコピー', copyRecordJsonLabel:'行 {line} のJSONをコピー', recordJsonCopied:'行 {line} のJSONをコピーしました。', copyCsv:'CSVをコピー', downloadCsv:'CSVを保存',
-          helpTitle:'使い方と注意事項', close:'閉じる', helpBasicsTitle:'基本操作', helpStep1:'JSONL / NDJSONファイルを選択またはドロップします。', helpStep2:'解析が終わると、正常行・確認が必要な行・フィールド構成を確認できます。', helpStep3:'Table / Recordを切り替え、ページ単位で内容を確認します。問題行をクリックすると該当ページへ移動します。', helpStep4:'現在ページをJSONLとしてコピー、またはCSVとしてコピー・保存できます。', helpPrivacyTitle:'プライバシー', helpPrivacyBody:'読み込んだファイルはブラウザー内だけで解析します。このアプリから外部サーバーへ送信しません。', helpNotesTitle:'注意事項', helpNoteUtf8:'JSON LinesはUTF-8を前提として解析します。', helpNoteReadOnly:'閲覧専用です。元のファイルを書き換えません。', helpNoteIssues:'問題のある行があっても、正常な行は引き続き確認できます。', helpNoteFields:'フィールド集計はトップレベルのオブジェクトを対象にします。配列やプリミティブは __value として扱います。', helpNoteCsv:'CSV出力はファイル全体ではなく、現在表示しているページが対象です。', helpNoteCopyJsonl:'JSONLコピーは現在ページの正常な行だけを対象にします。', helpRecordCopy:'Recordで正常な行を開き「JSONをコピー」を選ぶと、その行の元のJSONテキストを改行を追加せずにコピーします。空白・数値表記・重複キーを保ち、先頭BOMと行末の改行は含めません。文字列はRecordでは引用符付き、セル詳細では値そのものを表示します。元のテキストを保てないブラウザーのコピー処理は失敗として扱います。', helpNoteGzip:'gzip圧縮された .jsonl.gz / .ndjson.gz は現在のバージョンでは直接読み込みません。', helpOffline:'配布用HTMLは実行時の外部通信を必要とせず、ローカルファイルとして直接開けます。',
+          helpTitle:'使い方と注意事項', close:'閉じる', helpBasicsTitle:'基本操作', helpStep1:'JSONL / NDJSONファイルを選択またはドロップします。PCではファイル名と閉じるボタンにTabキーで順に移動できます。', helpStep2:'解析が終わると、正常行・確認が必要な行・フィールド構成を確認できます。', helpStep3:'Table / Recordを切り替え、ページ単位で内容を確認します。問題行をクリックすると該当ページへ移動します。', helpStep4:'現在ページをJSONLとしてコピー、またはCSVとしてコピー・保存できます。', helpPrivacyTitle:'プライバシー', helpPrivacyBody:'読み込んだファイルはブラウザー内だけで解析します。このアプリから外部サーバーへ送信しません。', helpNotesTitle:'注意事項', helpNoteUtf8:'JSON LinesはUTF-8を前提として解析します。', helpNoteReadOnly:'閲覧専用です。元のファイルを書き換えません。', helpNoteIssues:'問題のある行があっても、正常な行は引き続き確認できます。', helpNoteFields:'フィールド集計はトップレベルのオブジェクトを対象にします。配列やプリミティブは __value として扱います。', helpNoteCsv:'CSV出力はファイル全体ではなく、現在表示しているページが対象です。', helpNoteCopyJsonl:'JSONLコピーは現在ページの正常な行だけを対象にします。', helpRecordCopy:'Recordで正常な行を開き「JSONをコピー」を選ぶと、その行の元のJSONテキストを改行を追加せずにコピーします。空白・数値表記・重複キーを保ち、先頭BOMと行末の改行は含めません。文字列はRecordでは引用符付き、セル詳細では値そのものを表示します。元のテキストを保てないブラウザーのコピー処理は失敗として扱います。', helpNoteGzip:'gzip圧縮された .jsonl.gz / .ndjson.gz は現在のバージョンでは直接読み込みません。', helpOffline:'配布用HTMLは実行時の外部通信を必要とせず、ローカルファイルとして直接開けます。',
           cellDetails:'セルの内容', lineLabel:'行', fieldLabel:'フィールド', typeLabel:'型', copyValue:'値をコピー', columnsTitle:'表示する列', showAllColumns:'すべて表示', done:'完了',
           summarySize:'ファイルサイズ', summaryLines:'行数', summaryValid:'正常', summaryIssues:'要確認', detailFields:'フィールド', detailFormat:'形式', detailEncoding:'文字コード', detailLineEnding:'改行', detailBom:'UTF-8 BOM', detailObjects:'Object行', detailOtherValues:'その他のJSON値', yes:'あり', no:'なし', utf8:'UTF-8', formatJsonl:'JSONL / NDJSON', lineEndingLf:'LF', lineEndingCrlf:'CRLF', lineEndingMixed:'混在', lineEndingNone:'なし',
           statusReady:'解析が完了しました。', statusIssues:'{count}行を確認してください。正常な行はそのまま閲覧できます。', statusAnalyzing:'{name} を解析しています…', unsupportedFile:'JSONL / NDJSONファイルを選択してください。', gzipUnsupported:'gzip圧縮ファイルは現在のバージョンでは直接読み込めません。', analysisFailed:'ファイルを解析できませんでした。', readFailed:'データを読み込めませんでした。', emptyFile:'ファイルに行がありません。',
@@ -899,7 +900,7 @@ SOFTWARE.</pre>
           analyzing:'Analyzing file…', issuesTitle:'Lines to review', fieldsCount:'{count} fields', noFields:'No top-level fields were found.', fieldName:'Field', occurrence:'Presence', types:'Types', values:'Values', typeMixed:'Mixed types', fieldLimit:'There are many fields. Only the first {count} are summarized.',
           tableView:'Table', recordView:'Record', columns:'Columns', fieldSearchPlaceholder:'Search field names', fieldSearchEmpty:'No matching fields.', fieldSearchCount:'{shown} of {total} fields', mobileExportTitle:'Copy & save', rowsPerPage:'Rows per page', loadingRecords:'Loading lines…', previous:'Previous', next:'Next', previousPage:'Previous page', nextPage:'Next page', pageNumber:'Page number',
           outputFilename:'CSV filename', copyJsonl:'Copy JSONL', copyRecordJson:'Copy JSON', copyRecordJsonLabel:'Copy JSON from line {line}', recordJsonCopied:'Copied JSON from line {line}.', copyCsv:'Copy CSV', downloadCsv:'Save CSV',
-          helpTitle:'How to use & notes', close:'Close', helpBasicsTitle:'Basics', helpStep1:'Choose or drop a JSONL / NDJSON file.', helpStep2:'After analysis, review valid lines, lines needing attention, and detected fields.', helpStep3:'Switch between Table and Record views and move through pages. Click an issue to jump to its page.', helpStep4:'Copy the current page as JSONL, or copy/save it as CSV.', helpPrivacyTitle:'Privacy', helpPrivacyBody:'Selected files are analyzed only in your browser. This app does not send them to an external server.', helpNotesTitle:'Notes', helpNoteUtf8:'JSON Lines is parsed as UTF-8.', helpNoteReadOnly:'This is read-only. The source file is not modified.', helpNoteIssues:'Valid lines remain available even when other lines have problems.', helpNoteFields:'Field statistics cover top-level objects. Arrays and primitive values are represented as __value.', helpNoteCsv:'CSV output covers the current page, not the entire file.', helpNoteCopyJsonl:'Copy JSONL includes only valid lines from the current page.', helpRecordCopy:'Expand a valid Record and choose Copy JSON to copy its original JSON text without adding a newline. Whitespace, number spelling, and duplicate keys are preserved; the initial BOM and line ending are excluded. Record strings include JSON quotes; Cell Inspector shows the string value. Copy reports failure if the browser fallback cannot preserve the original text.', helpNoteGzip:'.jsonl.gz / .ndjson.gz files are not opened directly in the current version.', helpOffline:'The distributable HTML requires no runtime network connection and can be opened directly as a local file.',
+          helpTitle:'How to use & notes', close:'Close', helpBasicsTitle:'Basics', helpStep1:'Choose or drop a JSONL / NDJSON file. On desktop, press Tab to move between the file name and its close button.', helpStep2:'After analysis, review valid lines, lines needing attention, and detected fields.', helpStep3:'Switch between Table and Record views and move through pages. Click an issue to jump to its page.', helpStep4:'Copy the current page as JSONL, or copy/save it as CSV.', helpPrivacyTitle:'Privacy', helpPrivacyBody:'Selected files are analyzed only in your browser. This app does not send them to an external server.', helpNotesTitle:'Notes', helpNoteUtf8:'JSON Lines is parsed as UTF-8.', helpNoteReadOnly:'This is read-only. The source file is not modified.', helpNoteIssues:'Valid lines remain available even when other lines have problems.', helpNoteFields:'Field statistics cover top-level objects. Arrays and primitive values are represented as __value.', helpNoteCsv:'CSV output covers the current page, not the entire file.', helpNoteCopyJsonl:'Copy JSONL includes only valid lines from the current page.', helpRecordCopy:'Expand a valid Record and choose Copy JSON to copy its original JSON text without adding a newline. Whitespace, number spelling, and duplicate keys are preserved; the initial BOM and line ending are excluded. Record strings include JSON quotes; Cell Inspector shows the string value. Copy reports failure if the browser fallback cannot preserve the original text.', helpNoteGzip:'.jsonl.gz / .ndjson.gz files are not opened directly in the current version.', helpOffline:'The distributable HTML requires no runtime network connection and can be opened directly as a local file.',
           cellDetails:'Cell contents', lineLabel:'Line', fieldLabel:'Field', typeLabel:'Type', copyValue:'Copy value', columnsTitle:'Visible columns', showAllColumns:'Show all', done:'Done',
           summarySize:'File size', summaryLines:'Lines', summaryValid:'Valid', summaryIssues:'Review', detailFields:'Fields', detailFormat:'Format', detailEncoding:'Encoding', detailLineEnding:'Line endings', detailBom:'UTF-8 BOM', detailObjects:'Object lines', detailOtherValues:'Other JSON values', yes:'Yes', no:'No', utf8:'UTF-8', formatJsonl:'JSONL / NDJSON', lineEndingLf:'LF', lineEndingCrlf:'CRLF', lineEndingMixed:'Mixed', lineEndingNone:'None',
           statusReady:'Analysis complete.', statusIssues:'Review {count} lines. Valid lines remain available.', statusAnalyzing:'Analyzing {name}…', unsupportedFile:'Choose a JSONL / NDJSON file.', gzipUnsupported:'gzip-compressed files are not opened directly in the current version.', analysisFailed:'Could not analyze this file.', readFailed:'Could not load data.', emptyFile:'The file contains no lines.',
@@ -1081,6 +1082,7 @@ SOFTWARE.</pre>
           setMobilePage('overview');
         }
         renderFileManager();renderActive();
+        if (!state.files.length) $('#chooseButton').focus?.();
       }
 
       async function activateFile(id){
@@ -1093,16 +1095,32 @@ SOFTWARE.</pre>
         if(fileState.analysis&&!fileState.analyzing&&!fileState.error&&!fileState.rows.length&&!fileState.loading)await readPage(fileState);
       }
 
-      function renderFileManager(){
+      function renderFileManager() {
+        const focused = document.activeElement;
+        const activeTab = focused?.closest('#fileTabs .file-tab');
+        const activeIndex = activeTab ? Array.from(activeTab.parentElement.children).indexOf(activeTab) : -1;
+        const activeKey = activeTab?.dataset.id;
+        const onClose = focused?.classList.contains('file-tab-close');
+
         const tabs=$('#fileTabs');tabs.replaceChildren();const select=$('#fileSelect');select.replaceChildren();const active=getActiveFile();const mobileClose=$('#mobileCloseFileButton');mobileClose.disabled=!active;mobileClose.setAttribute('aria-label',active?`${t('removeFile')} ${active.file.name}`:t('removeFile'));mobileClose.title=active?`${t('removeFile')} ${active.file.name}`:t('removeFile');
         state.files.forEach(item=>{
-          const tab=document.createElement('div');tab.className=`file-tab${item.id===state.activeId?' active':''}`;tab.setAttribute('role','button');tab.tabIndex=0;tab.dataset.id=item.id;
-          const name=document.createElement('span');name.className='file-tab-name';name.textContent=item.file.name;name.title=item.file.name;
+          const tab=document.createElement('div');tab.className=`file-tab${item.id===state.activeId?' active':''}`;tab.dataset.id=item.id;
+          const name = document.createElement('button');
+          name.type = 'button';
+          name.setAttribute('aria-pressed', String(item.id === state.activeId));
+          name.className='file-tab-name';name.textContent=item.file.name;name.title=item.file.name;
           const close=document.createElement('button');close.className='file-tab-close';close.type='button';close.setAttribute('aria-label',`${t('removeFile')} ${item.file.name}`);close.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>';
           close.addEventListener('click',event=>{event.stopPropagation();removeFile(item.id);});
-          tab.append(name,close);tab.addEventListener('click',()=>activateFile(item.id));tab.addEventListener('keydown',event=>{if(event.target===tab&&(event.key==='Enter'||event.key===' ')){event.preventDefault();activateFile(item.id);}});tabs.append(tab);
+          tab.append(name,close);tab.addEventListener('click',()=>activateFile(item.id));tabs.append(tab);
           const option=document.createElement('option');option.value=item.id;option.textContent=`${item.file.name}${item.analyzing?` · ${t('fileAnalyzing')}`:''}`;option.selected=item.id===state.activeId;select.append(option);
         });
+        // Re-rendering the list must not send keyboard focus back to the document.
+        if (activeIndex !== -1) {
+          const same = Array.from(tabs.children).find(el => el.dataset.id === activeKey);
+          const next = same || tabs.children[Math.min(activeIndex, tabs.children.length - 1)];
+          const action = next?.querySelector(same && onClose ? '.file-tab-close' : '.file-tab-name');
+          (action || $('#chooseButton'))?.focus();
+        }
       }
 
       function summaryCard(label,value){const card=document.createElement('div');card.className='summary-card';const k=document.createElement('div');k.className='summary-label';k.textContent=label;const v=document.createElement('div');v.className='summary-value';v.textContent=value;card.append(k,v);return card;}

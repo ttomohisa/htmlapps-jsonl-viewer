@@ -134,7 +134,7 @@ The full-file scan runs in a Blob Worker created from code embedded in the stand
 
 ## Dependencies
 
-JSONL Viewer v1.0.4 does not bundle third-party runtime JavaScript libraries.
+JSONL Viewer v1.0.5 does not bundle third-party runtime JavaScript libraries.
 
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for format/project notices.
 
@@ -152,6 +152,10 @@ Licensed under the [MIT License](LICENSE).
 
 In Help, open **About this app** for the version, UTC build time, full app license and source address. This works even in a saved HTML file with no connection. **Copy version info** copies only public build details. Input and filenames stay out of the clipboard.
 
-## v1.0.4
+## v1.0.5
 
 Opening a JSON Lines file now uses the visible picker for keyboard input. Tab skips invisible controls. Enter or Space opens the picker once.
+
+## v1.0.5
+
+Use Tab to reach the file name and its close button separately. Focus stays in the file list when you switch files or close one of several files.

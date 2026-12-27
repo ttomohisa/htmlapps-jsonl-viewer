@@ -174,3 +174,7 @@ Current stable Chromium, Firefox, and Safari where File API, Blob Worker, TextDe
 ## v1.0.4 — Interaction requirements
 
 Opening a JSON Lines file now uses the visible picker for keyboard input. Tab skips invisible controls. Enter or Space opens the picker once.
+
+## v1.0.5 — Interaction requirements
+
+Use Tab to reach the file name and its close button separately. Focus stays in the file list when you switch files or close one of several files.

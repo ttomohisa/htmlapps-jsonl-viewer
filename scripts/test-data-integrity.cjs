@@ -68,7 +68,10 @@ assert.equal(api.valueForField(objectValue,virtual),undefined);
 assert.equal(api.valueForField(primitive,real),undefined);
 assert.equal(api.valueForField(primitive,virtual),42);
 assert.deepEqual(api.csvHeaders([real,virtual]),['__value','__value (top-level)']);
-assert.match(source,/event\.target===tab&&\(event\.key==='Enter'/);
+assert.match(source,/const name = document\.createElement\('button'\)/);
+  assert.match(source,/name\.type = 'button'/);
+  assert.match(source,/tab\.append\(name,close\)/);
+  assert.doesNotMatch(source,/tab\.addEventListener\('keydown'/);
 const ordinary = row('{"id":1}',3);
 for (const name of ['toString','constructor','__proto__','valueOf','hasOwnProperty']) {
   const field={name,index:0,virtual:false};
