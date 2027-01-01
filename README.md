@@ -122,7 +122,7 @@ The full-file scan runs in a Blob Worker created from code embedded in the stand
 
 - Text beginning with `=`, `+`, `-`, `@`, or similar spreadsheet formula prefixes is prefixed with an apostrophe in CSV to prevent formula evaluation. Source files are unchanged.
 - `__line`, `__status`, and `__raw` are CSV metadata columns. Source fields with the same names are disambiguated with `field:` prefixes or suffixes.
-- Integer literals beyond JavaScript's safe integer range retain their original digits in the preview and CSV. Fractional and exponent-form numbers continue to use JavaScript Number semantics.
+- Table, Record, Cell Inspector and CSV preserve the sign of the integer literal `-0` and the exact digits of integers beyond JavaScript's safe range, including nested values. Fractional and exponent-form numbers continue to use JavaScript Number semantics.
 
 ## Limitations
 
@@ -134,7 +134,7 @@ The full-file scan runs in a Blob Worker created from code embedded in the stand
 
 ## Dependencies
 
-JSONL Viewer v1.0.5 does not bundle third-party runtime JavaScript libraries.
+JSONL Viewer v1.0.6 does not bundle third-party runtime JavaScript libraries.
 
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for format/project notices.
 
@@ -152,10 +152,14 @@ Licensed under the [MIT License](LICENSE).
 
 In Help, open **About this app** for the version, UTC build time, full app license and source address. This works even in a saved HTML file with no connection. **Copy version info** copies only public build details. Input and filenames stay out of the clipboard.
 
-## v1.0.5
+## v1.0.4
 
 Opening a JSON Lines file now uses the visible picker for keyboard input. Tab skips invisible controls. Enter or Space opens the picker once.
 
 ## v1.0.5
 
 Use Tab to reach the file name and its close button separately. Focus stays in the file list when you switch files or close one of several files.
+
+## v1.0.6
+
+Screen reader labels for open files, view mode, page number and mobile navigation follow the selected language. Previews and CSV exports distinguish `-0` from `0`.

@@ -641,12 +641,12 @@
 
     <input class="hidden-input" id="fileInput" type="file" accept=".jsonl,.ndjson,.txt,application/x-ndjson,application/jsonl" multiple hidden>
 
-    <section class="shell file-manager" id="fileManager" aria-label="Open files">
+    <section class="shell file-manager" id="fileManager" data-i18n-aria-label="openFile" aria-label="開いているファイル">
       <div class="file-manager-inner">
         <div class="file-tabs" id="fileTabs"></div>
         <label class="file-select-wrap">
           <span class="sr-only" data-i18n="openFile">開いているファイル</span>
-          <select id="fileSelect" aria-label="Open files"></select>
+          <select id="fileSelect"></select>
         </label>
         <button class="button mobile-close-file" id="mobileCloseFileButton" type="button" data-i18n-aria-label="removeFile" aria-label="閉じる" title="閉じる">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18"/></svg>
@@ -705,7 +705,7 @@
           <div class="section-head">
             <div class="section-title-wrap"><h2 data-i18n="dataTitle">データプレビュー</h2><p data-i18n="dataSubtitle">現在ページに必要な行だけファイルから読み込みます。</p></div>
             <div class="section-actions">
-              <div class="view-switch" aria-label="View mode">
+              <div class="view-switch" role="group" data-i18n-aria-label="viewMode" aria-label="表示切替">
                 <button id="tableModeButton" class="active" type="button" data-i18n="tableView">Table</button>
                 <button id="recordModeButton" type="button" data-i18n="recordView">Record</button>
               </div>
@@ -728,7 +728,7 @@
             <div class="pagination" id="pagination">
               <button class="button" id="prevButton" type="button" data-i18n-aria-label="previousPage" aria-label="前のページ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg><span data-i18n="previous">前へ</span></button>
               <div class="page-info" id="pageInfo"></div>
-              <label><span class="sr-only" data-i18n="pageNumber">ページ番号</span><input class="page-jump" id="pageJump" type="number" min="1" inputmode="numeric" aria-label="Page number"></label>
+              <label><span class="sr-only" data-i18n="pageNumber">ページ番号</span><input class="page-jump" id="pageJump" type="number" min="1" inputmode="numeric"></label>
               <button class="button" id="nextButton" type="button" data-i18n-aria-label="nextPage" aria-label="次のページ"><span data-i18n="next">次へ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
             </div>
             <div class="export-section" id="exportSection">
@@ -759,7 +759,7 @@
   </footer>
   </main>
 
-  <nav class="mobile-bottom-bar" id="mobileBottomBar" aria-label="Sections">
+  <nav class="mobile-bottom-bar" id="mobileBottomBar" data-i18n-aria-label="sections" aria-label="セクション">
     <button class="mobile-nav-button active" type="button" data-mobile-target="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span data-i18n="overviewTab">概要</span></button>
     <button class="mobile-nav-button" type="button" data-mobile-target="fields"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM5 9h14M10 4v16"/></svg><span data-i18n="fieldsTab">フィールド</span></button>
     <button class="mobile-nav-button" type="button" data-mobile-target="data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M9 5v14M15 5v14"/></svg><span data-i18n="dataTab">データ</span></button>
@@ -776,6 +776,7 @@
       <h3 data-i18n="helpPrivacyTitle">プライバシー</h3><p data-i18n="helpPrivacyBody">読み込んだファイルはブラウザー内だけで解析します。このアプリから外部サーバーへ送信しません。</p>
       <h3 data-i18n="helpNotesTitle">注意事項</h3>
       <ul><li data-i18n="helpNoteUtf8">JSON LinesはUTF-8を前提として解析します。</li><li data-i18n="helpNoteReadOnly">閲覧専用です。元のファイルを書き換えません。</li><li data-i18n="helpNoteIssues">問題のある行があっても、正常な行は引き続き確認できます。</li><li data-i18n="helpNoteFields">フィールド集計はトップレベルのオブジェクトを対象にします。配列やプリミティブは __value として扱います。</li><li data-i18n="helpNoteCsv">CSV出力はファイル全体ではなく、現在表示しているページが対象です。</li><li data-i18n="helpNoteCopyJsonl">JSONLコピーは現在ページの正常な行だけを対象にします。</li><li data-i18n="helpRecordCopy">Recordで正常な行を開き「JSONをコピー」を選ぶと、その行の元のJSONテキストを改行を追加せずにコピーします。空白・数値表記・重複キーを保ち、先頭BOMと行末の改行は含めません。文字列はRecordでは引用符付き、セル詳細では値そのものを表示します。元のテキストを保てないブラウザーのコピー処理は失敗として扱います。</li><li data-i18n="helpNoteGzip">gzip圧縮された .jsonl.gz / .ndjson.gz は現在のバージョンでは直接読み込みません。</li></ul>
+      <p data-i18n="helpNumbers">プレビューとCSVでは、整数の -0 と 0 を区別し、大きな整数の桁を保ちます。小数や指数表記の数値は、JavaScriptの処理で丸められることがあります。</p>
       <p class="dialog-note" data-i18n="helpOffline">配布用HTMLは実行時の外部通信を必要とせず、ローカルファイルとして直接開けます。</p>
       <!-- APP:HELP:END -->
       <details class="build-details" data-bk-about>
@@ -857,6 +858,8 @@
 
       const I18N = {
         ja: {
+          viewMode:'表示切替', sections:'セクション',
+          helpNumbers:'プレビューとCSVでは、整数の -0 と 0 を区別し、大きな整数の桁を保ちます。小数や指数表記の数値は、JavaScriptの処理で丸められることがあります。',
           brandMeta:'JSONL / NDJSONをブラウザー内で確認', introTitle:'JSONL / NDJSONを開く', lead:'データの中身や、読み取れない行を確認できます。', localBadge:'完全ローカル処理',
           dropTitle:'ファイルをここにドロップ', dropBody:'または、下のボタンから選択できます。', chooseFiles:'ファイルを選択', supportedFormats:'対応: .jsonl / .ndjson / .jsonl.txt / .ndjson.txt', openFile:'開いているファイル', addFiles:'追加',
           overviewTitle:'ファイル情報', fieldsTitle:'フィールド', dataTitle:'データプレビュー', dataSubtitle:'現在ページに必要な行だけファイルから読み込みます。', overviewTab:'概要', fieldsTab:'フィールド', dataTab:'データ',
@@ -874,6 +877,8 @@
           fieldPresence:'{count} / {total}', topLevelValueLabel:'トップレベルの値', hiddenFieldCount:'ほか{count}フィールド', allColumnsHidden:'表示する列がありません。「列」から表示する列を選択してください。'
         },
         en: {
+          viewMode:'View mode', sections:'Sections',
+          helpNumbers:'Previews and CSV distinguish the integer -0 from 0 and keep every digit of large integers. JavaScript may round numbers written with a decimal point or exponent.',
           brandMeta:'Inspect JSONL / NDJSON locally', introTitle:'Open JSONL / NDJSON', lead:'Browse records and find lines that cannot be parsed.', localBadge:'Fully local processing',
           dropTitle:'Drop files here', dropBody:'Or choose a file with the button below.', chooseFiles:'Choose files', supportedFormats:'Supports: .jsonl / .ndjson / .jsonl.txt / .ndjson.txt', openFile:'Open files', addFiles:'Add',
           overviewTitle:'File information', fieldsTitle:'Fields', dataTitle:'Data preview', dataSubtitle:'Only the lines needed for the current page are read from the file.', overviewTab:'Overview', fieldsTab:'Fields', dataTab:'Data',
@@ -904,7 +909,8 @@
       function formatBytes(bytes){if(bytes<1024)return `${formatNumber(bytes)} B`;const units=['KB','MB','GB','TB'];let value=bytes/1024;let i=0;while(value>=1024&&i<units.length-1){value/=1024;i+=1;}return `${value>=100?value.toFixed(0):value>=10?value.toFixed(1):value.toFixed(2)} ${units[i]}`;}
       function basename(name){return name.replace(/\.(jsonl|ndjson)(\.txt)?$/i,'').replace(/\.txt$/i,'');}
       function supportedName(name){return /\.(jsonl|ndjson)(\.txt)?$/i.test(name);}
-      // Keep unsafe integer literals as exact decimal text, including nested values.
+      // String() and JSON.stringify() lose the sign of -0. Preserve the literal
+      // alongside unsafe integers, leaving decimal and exponent forms to Number.
       class JsonlExactInteger { constructor(raw){this.raw=raw;} toString(){return this.raw;} }
       function isRecordObject(value){return value!==null&&typeof value==='object'&&!Array.isArray(value)&&!(value instanceof JsonlExactInteger);}
       function parseJsonPreservingIntegers(raw){
@@ -918,8 +924,11 @@
             numberPattern.lastIndex=i;const match=numberPattern.exec(raw);
             if(match){
               const token=match[0];
-              if(/^-?(?:0|[1-9]\d*)$/.test(token)&&!Number.isSafeInteger(Number(token))){
-                masked+=JSON.stringify(marker+integers.length);integers.push(token);
+              const unsafeInteger = /^-?\d+$/.test(token) && !Number.isSafeInteger(Number(token));
+              if(token==='-0'||unsafeInteger){
+                // Like numbers, arrays are valid only as values. A string marker
+                // would turn an invalid bare key such as {-0:1} into valid JSON.
+                masked+=JSON.stringify([marker,integers.length]);integers.push(token);
               }else masked+=token;
               i+=token.length;continue;
             }
@@ -928,9 +937,9 @@
         }
         if(!integers.length)return JSON.parse(raw);
         return JSON.parse(masked,(_key,value)=>{
-          if(typeof value!=='string'||!value.startsWith(marker))return value;
-          const suffix=value.slice(marker.length),index=Number(suffix);
-          return /^\d+$/.test(suffix)&&Number.isSafeInteger(index)&&index<integers.length&&String(index)===suffix
+          if(!Array.isArray(value)||value.length!==2||value[0]!==marker)return value;
+          const index=value[1];
+          return Number.isSafeInteger(index)&&index>=0&&index<integers.length
             ?new JsonlExactInteger(integers[index]):value;
         });
       }
