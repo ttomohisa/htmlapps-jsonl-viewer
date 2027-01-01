@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.6
+
+- Match screen reader labels for open files, view mode, page number and mobile navigation to the selected Japanese or English UI.
+- Preserve the integer literal `-0` in Table, Record, Cell Inspector and CSV, including nested values. Numeric sorting treats `-0` and `0` as equal.
+- Correct the release history and document the 820px cutoff for the local-processing badge.
+
 ## v1.0.5 - 2026-12-27
 
 - Use Tab to reach the file name and its close button separately. Focus stays in the file list when you switch files or close one of several files.

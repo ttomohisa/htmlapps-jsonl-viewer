@@ -33,7 +33,7 @@ for(const artifact of ['src/index.template.html','jsonl-viewer.html']){
     assert.match(html,/body\[data-mobile-page="data"\] \.page-intro/);
     assert.match(html,/document\.body\.dataset\.mobilePage=page;/);
     assert.match(html,/-webkit-text-size-adjust:\s*100%/);
-    assert.match(html,/@media \(max-width: 620px\) \{[\s\S]*?\.local-badge \{ display: none; \}/);
+    assert.match(html,/@media\s*\(max-width:\s*820px\)\s*\{\s*\.local-badge[^{}]*\{\s*display:\s*none\b/);
     assert.match(html,/<div class="local-badge">/);
     assert.match(html,/localBadge:'Fully local processing'/);
     assert.match(html,/id="mobileCloseFileButton"/);
@@ -43,6 +43,21 @@ for(const artifact of ['src/index.template.html','jsonl-viewer.html']){
     assert.match(html,/connect-src 'none'/);
   });
 }
+test('release documentation agrees with the app version and has unique release headings', () => {
+  const tag = 'v' + require('../app.config.json').version;
+  const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+  const spec = read('APP_SPEC.md');
+  assert.equal(spec.match(/\*\*Version:\*\* (\S+)/)?.[1], tag);
+  assert.equal(spec.match(/Non-goals for (\S+)/)?.[1], tag);
+  for (const file of ['README.md', 'README.ja.md', 'THIRD_PARTY_NOTICES.md']) {
+    assert.equal(read(file).match(/JSONL Viewer (v\d+\.\d+\.\d+)/)?.[1], tag, file);
+  }
+  for (const file of ['README.md', 'README.ja.md', 'CHANGELOG.md']) {
+    const headings = Array.from(read(file).matchAll(/^## (v\d+\.\d+\.\d+)\b/gm), match => match[1]);
+    assert.ok(headings.includes(tag), file + ' is missing ' + tag);
+    assert.equal(new Set(headings).size, headings.length, file + ' has duplicate release headings');
+  }
+});
 test('release requires a trusted main commit and isolates write permissions',()=>{
   const yaml=fs.readFileSync(path.join(root,'.github/workflows/release-on-merge.yml'),'utf8');
   assert.match(yaml,/push:\s*\n\s*branches:\s*\n\s*- main/);
