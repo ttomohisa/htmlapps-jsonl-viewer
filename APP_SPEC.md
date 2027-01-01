@@ -7,10 +7,10 @@
 ## 1. Product identity
 
 - **Name:** JSONL Viewer
-- **Version:** v1.0.1
+- **Version:** v1.0.5
 - **Purpose:** Open local JSONL / NDJSON files, inspect records, detect invalid lines, and review top-level field presence and type consistency without uploading the file.
 - **Primary users:** Developers, data engineers, AI/LLM practitioners, and anyone receiving line-delimited JSON logs or datasets.
-- **Release artifact:** `dist/index.html`
+- **Release artifacts:** `dist/index.html` and `dist/index.self-extract.html`
 
 ## 2. Successful user flow
 
@@ -57,7 +57,7 @@
 - User-editable CSV output filename.
 - Japanese and English UI.
 - The header uses EN in Japanese and JA in English, with localized target-language names and Help labels. The version follows vMAJOR.MINOR.PATCH.
-- The local-processing badge reads 完全ローカル処理 / Fully local processing. Existing responsive visibility is unchanged.
+- The local-processing badge reads 完全ローカル処理 / Fully local processing. Hide it at viewport widths of 820 CSS pixels or less. Show the text and shield icon on wider screens.
 
 ## 4. Privacy and network
 
@@ -67,7 +67,7 @@
 - CSP keeps `connect-src 'none'`.
 - Blob Worker is allowed because analysis runs locally from code embedded in the same standalone HTML.
 
-## 5. Non-goals for v1.0.1
+## 5. Non-goals for v1.0.5
 
 - Editing or repairing JSONL in place.
 - Saving a repaired full file.
@@ -142,7 +142,6 @@ Current stable Chromium, Firefox, and Safari where File API, Blob Worker, TextDe
 - Intro and dropzone use concise Japanese and English copy while preserving JSONL / NDJSON support.
 - Remove both detailed file lifecycle paragraphs from the Help dialog in both languages; preserve underlying cancel, retry and export safeguards.
 - Header title typography stays the same on Japanese/English toggles, with an explicit fixed font size and no browser text inflation.
-- At viewports up to 620px, hide the fully-local-processing badge only; keep its existing text and icon on larger screens.
 - After a pull request is merged into main, validate the exact merged commit and create an immutable SemVer tag and a GitHub Release with the readable HTML, self-extract HTML, ZIP and SHA-256 checksums. Never run PR code in the write-token release job. Skip versions that already have releases.
 
 - On phone widths (up to 620px), show the introductory hero only on Overview; hide it on Fields and Data. On desktop, the hero remains visible regardless of selected phone tab.

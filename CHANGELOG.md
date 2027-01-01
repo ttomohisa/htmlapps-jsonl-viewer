@@ -7,11 +7,14 @@
 ## v1.0.4 - 2026-12-26
 
 - Opening a JSON Lines file now uses the visible picker for keyboard input. Tab skips invisible controls. Enter or Space opens the picker once.
+- Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
+- Add a version-only copy action with a manual fallback when clipboard access is denied.
+- Hide the footer and local-processing badge at viewport widths of 820 CSS pixels or less.
 
-## v1.0.3 - pending release
+## v1.0.3 - 2026-11-16
 
 - Recover post-merge release creation by triggering on trusted `main` pushes with a main-only manual retry, and enable manual cleanup of a closed PR preview. Preserve the separated read-only packaging and write-enabled publishing jobs.
-
+- Move the footer version to the end of Help and keep it hidden on phones.
 - Preserve integer literals larger than JavaScript's safe integer range in Table/Record previews, nested cells and CSV, including exact integer sorting.
 - Protect CSV strings against spreadsheet formula interpretation and disambiguate conflicting CSV header names.
 - Separate the virtual `__value` field from a real object field; fix file-tab close button keyboard activation.
@@ -25,14 +28,7 @@
 - Fix missing values for JSON fields named `toString`, `constructor`, `__proto__` and related JavaScript prototype names showing inherited values; preserve explicitly present fields. Restore the ability to close the active file on mobile and test the empty/successor states.
 - Restore the Overview screen and its hero when the last file is closed from mobile Fields/Data.
 
-## Unreleased
-
-- Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
-- Add a version-only copy action with a manual fallback when clipboard access is denied.
-
-- Move only the lower informational footer version to the end of Help. Preserve the existing 620px phone hiding for that version, the header version, and the footer name and local-processing wording. No parser, data, export, dependency, or version changes.
-
-## 1.0.2 - 2026-10-10
+## v1.0.2 - 2026-10-10
 
 - Bound Help, Columns, and Cell Inspector to short viewports and keep scrolling inside the dialog body.
 - Prevent modal backdrop scrolling from moving the page.
@@ -44,16 +40,11 @@
 - Standardize local-processing badge and EN / JA header controls with localized target-language names and Help titles.
 - Synchronize canonical metadata and standalone header versions at v1.0.1.
 - Add header regressions for source, readable, root download, and decompressed self-extract variants; preserve data behavior and responsive visibility.
-
-## Unreleased
-
 - Add per-record Copy JSON in Record view, preserving the original valid line text and rejecting stale file/page actions and feedback.
 - Fix top-level Record strings losing their JSON quotes and escapes, while preserving Cell Inspector string behavior.
 - Add synthetic record-copy, clipboard-failure, lifecycle, and release-variant regressions with English/Japanese labels and help.
-
 - Load the newly active file page when closing a tab, including files analyzed in the background. Preserve visited-file settings.
 - Keep copy/save unavailable while a page is pending or failed; ignore stale page-read callbacks and preserve active reads when an inactive tab closes. Add source-level lifecycle and release-parity regression checks.
-
 - Fix closing an analyzing file leaving the rest of a multi-file batch waiting indefinitely. Release cancelled worker URLs, skip closed queued files, and ignore late cancelled-worker callbacks.
 
 ## v1.0.0 - 2026-09-04
